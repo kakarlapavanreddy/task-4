@@ -1,0 +1,294 @@
+INTERMEDIATE LEVEL - FUNCTIONS FULL
+ASSIGNMENT
+
+SECTION 1 – Real-Time Function Logic
+
+1. Payroll System:
+   Create calculateSalary(basicSalary, bonusPercentage)
+
+- Calculate bonus
+- Deduct 5% tax
+- Return final salary
+- Print full salary breakdown
+
+function calculateSalary(basicSalary, bonusPercentage) {
+let bonus = (basicSalary _ bonusPercentage) / 100;
+let grossSalary = basicSalary + bonus;
+let tax = grossSalary _ 0.05;
+let finalSalary = grossSalary - tax;
+
+console.log("Basic Salary:", basicSalary);
+console.log("Bonus:", bonus);
+console.log("Tax:", tax);
+console.log("Final Salary:", finalSalary);
+
+return finalSalary;
+}
+
+calculateSalary(20000, 10);
+
+-OutPut
+Basic Salary: 20000
+Bonus: 2000
+Tax: 1100
+Final Salary: 20900
+
+2. Student Result System:
+   Create generateResult(name, marksArray)
+
+- Calculate total
+- Calculate average
+- Decide Grade (A/B/C/Fail)
+- Return result object
+
+  function generateResult(name, marksArray) {
+  let total = marksArray.reduce((sum, m) => sum + m, 0);
+  let avg = total / marksArray.length;
+  let grade;
+
+  if (avg >= 75) grade = "A";
+  else if (avg >= 60) grade = "B";
+  else if (avg >= 40) grade = "C";
+  else grade = "Fail";
+
+  return {
+  name,
+  total,
+  average: avg,
+  grade
+  };
+  }
+
+console.log(generateResult("Arun", [70, 80, 75]));
+
+-OutPut
+{ name: 'Arun', total: 225, average: 75, grade: 'A' }
+
+SECTION 2 – Scope & Hoisting (Debugging)
+
+3. Debug This Code:
+   function demo(){
+   if(true){
+   var a = 10;
+   let b = 20;
+   }
+   console.log(a);
+   console.log(b);
+   }
+   Questions:
+
+- What will happen?
+
+  a - printed
+  b - ReferenceError
+
+- Why?
+  var is function scoped
+  let is block scoped
+
+- Fix it properly.
+
+  function demo() {
+  let b;
+  if (true) {
+  var a = 10;
+  b = 20;
+  }
+  console.log(a);
+  console.log(b);
+  }
+
+4. Hoisting Analysis:
+   console.log(x);
+   var x = 100;
+   console.log(y);
+   let y = 200;
+   Predict output and explain.
+
+   -Code
+
+   console.log(x);
+   var x = 100;
+
+   console.log(y);
+   let y = 200;
+
+-OutPut
+
+undefined
+ReferenceError: Cannot access 'y' before initialization
+
+-Explanation
+
+var is hoisted with undefined
+let is hoisted but in Temporal Dead Zone
+
+SECTION 3 – Callback & Higher Order (Industry Simulation)
+
+5. Order Processing System:
+   Create processOrder(orderId, callback)
+
+- Print "Order Processed"
+- Call generateInvoice(orderId)
+
+- Code
+  function processOrder(orderId, callback) {
+  console.log("Order Processed:", orderId);
+  callback(orderId);
+  }
+
+function generateInvoice(orderId) {
+console.log("Invoice Generated for", orderId);
+}
+
+processOrder(101, generateInvoice);
+
+- OutPut
+  Order Processed: 101
+  Invoice Generated for 101
+
+6. Bank Transaction System:
+   Create transaction(amount, type, callback)
+
+- If deposit → add
+- If withdraw → subtract
+- Call sendSMS()
+
+- Code
+  function transaction(amount, type, callback) {
+  let balance = 1000;
+
+  if (type === "deposit") balance += amount;
+  if (type === "withdraw") balance -= amount;
+
+  callback(balance);
+  }
+
+function sendSMS(balance) {
+console.log("Balance:", balance);
+}
+
+transaction(500, "deposit", sendSMS);
+
+SECTION 4 – Currying (E-Commerce)
+
+7. Dynamic Price Builder:
+   Create priceBuilder(basePrice)(discount)(tax)
+   Return final price
+   Example: priceBuilder(2000)(15)(18)
+
+   function priceBuilder(basePrice) {
+   return function (discount) {
+   return function (tax) {
+   let priceAfterDiscount = basePrice - (basePrice _ discount) / 100;
+   let finalPrice = priceAfterDiscount + (priceAfterDiscount _ tax) / 100;
+   return finalPrice;
+   };
+   };
+   }
+
+console.log(priceBuilder(2000)(15)(18));
+
+SECTION 5 – IIFE (Security + Encapsulation) 8. Secure Company Module:
+
+- Store private variable companyCode
+- Expose getCompanyStatus()
+- companyCode should not be directly accessible
+  SECTION 6 – Generator (Advanced Logic)
+
+  const company = (function () {
+  let companyCode = "STACK123";
+
+  return {
+  getCompanyStatus: function () {
+  return "Active";
+  }
+  };
+  })();
+
+console.log(company.getCompanyStatus());
+
+9. Unique Order ID Generator:
+   Generate ORD1001, ORD1002, ORD1003, etc.
+
+   function\* orderGenerator() {
+   let id = 1001;
+   while (true) {
+   yield `ORD${id++}`;
+   }
+   }
+
+const gen = orderGenerator();
+console.log(gen.next().value);
+console.log(gen.next().value);
+
+- OutPut
+  ORD1001
+  ORD1002
+
+10. Coupon Spin System:
+    Yield:
+
+- 10% OFF
+- 20% OFF
+- 50% OFF
+- No Luck
+- Jackpot
+  Simulate multiple spins.
+
+  function\* couponGenerator() {
+  yield "10% OFF";
+  yield "20% OFF";
+  yield "50% OFF";
+  yield "No Luck";
+  yield "Jackpot";
+  }
+
+const spin = couponGenerator();
+console.log(spin.next().value);
+console.log(spin.next().value);
+
+SECTION 7 – Mini Project (Integrated)
+
+Mini E-Commerce Flow:
+
+- addToCart(product, price)
+- calculateTotal()
+- applyDiscount() using currying
+- generateCoupon() using generator
+- processPayment() using callback
+- Hide config using IIFE
+  Concept Questions:
+
+1. Difference between function declaration & expression?
+
+- A function declaration is hoisted, meaning it can be called before it is defined.
+  A function expression is not hoisted because it is stored in a variable.
+
+2. What is higher order function?
+
+- A Higher Order Function is a function that accepts another function as an argument or returns a function.
+
+3. Real-time example of generator?
+
+- Generator functions are used when we need controlled or lazy execution.
+
+  Real-time uses:
+
+  Pagination (load page by page)
+  Infinite scrolling (social media feeds)
+  Generating unique order IDs
+  Handling large data streams efficiently
+
+4. Why do we use IIFE?
+
+- IIFE is used to:
+  Maintain data privacy
+  Avoid global scope pollution
+  Achieve encapsulation
+
+5. Difference between var, let,const?
+
+- var causes scope issues and should be avoided.
+- let is used when value changes.
+- const is used when value must remain constant.
